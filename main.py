@@ -20,6 +20,14 @@ from grafico_area import grafico_area
 from grafico_dispersao import grafico_dispersao
 from grafico_box import grafico_box
 from grafico_radar import grafico_radar
+from grafico_gantt import grafico_gantt
+from grafico_sunburst import grafico_sunburst
+from grafico_treemap import grafico_treemap
+from grafico_pareto import grafico_pareto
+from grafico_bolha import grafico_bolha
+from grafico_calendar import grafico_calendar
+from grafico_sankey import grafico_sankey
+from grafico_barra_empilhada import grafico_barra_empilhada
 
 app = dash.Dash(__name__)
 
@@ -34,6 +42,14 @@ app.layout = html.Div(
         dcc.Graph(figure=grafico_dispersao()),
         dcc.Graph(figure=grafico_box()),
         dcc.Graph(figure=grafico_radar()),
+        dcc.Graph(figure=grafico_gantt()),
+        dcc.Graph(figure=grafico_sunburst()),
+        dcc.Graph(figure=grafico_treemap()),
+        dcc.Graph(figure=grafico_pareto()),
+
+        dcc.Graph(figure=grafico_calendar()),
+        dcc.Graph(figure=grafico_sankey()),
+        dcc.Graph(figure=grafico_barra_empilhada()),
     ],
     style={
         "backgroundColor": "#111111",
@@ -43,6 +59,10 @@ app.layout = html.Div(
 )
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8050))
-    app.run(debug=True, host="0.0.0.0", port=port)
+    # Para rodar localmente:
+    app.run(debug=True)
+    
+    # Para rodar no Render, use este bloco (descomente se for publicar):
+    # port = int(os.environ.get("PORT", 8050))
+    # app.run(debug=True, host="0.0.0.0", port=port)
 
