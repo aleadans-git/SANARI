@@ -1,4 +1,5 @@
 import sys
+import os
 
 # Patch para Python 3.12+: restaurar pkgutil.find_loader
 import pkgutil
@@ -42,5 +43,6 @@ app.layout = html.Div(
 )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 8050))
+    app.run(debug=True, host="0.0.0.0", port=port)
 
