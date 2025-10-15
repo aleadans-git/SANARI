@@ -59,11 +59,7 @@ app.layout = html.Div(
 )
 
 if __name__ == "__main__":
-    # Para rodar localmente:
-   #  app.run(debug=True)
-    
-    # Para rodar no Render, use este bloco (descomente se for publicar):
-   port = int(os.environ.get("PORT", 8050))
-   app.run(debug=True, host="0.0.0.0", port=port)
+    port = int(os.environ.get("PORT", 8050))
+    app.run(host="0.0.0.0", port=port)
 
 
